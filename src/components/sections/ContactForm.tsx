@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleAlert, Info, Send, Check } from "lucide-react";
+import { Check, CircleAlert, Info, LoaderCircle, Send } from "lucide-react";
 import {
   startTransition,
   useActionState,
@@ -10,6 +10,7 @@ import {
   type ChangeEvent,
   type FocusEvent,
   type FormEvent,
+  type ReactNode,
 } from "react";
 
 import { submitContact, type ContactState } from "@/lib/contact/actions";
@@ -21,8 +22,10 @@ import {
   type ContactErrors,
   type ContactField,
   readContactForm,
+  contactFieldNames,
 } from "@/lib/contact/schema";
 import { buttonClasses } from "@/components/ui/ButtonLink";
+import { WhatsappLink } from "@/components/ui/WhatsappLink";
 import { cn } from "@/lib/cn";
 
 const initialState: ContactState = { status: "idle" };
@@ -50,11 +53,13 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 type ContactFormProps = {
-  /** true cuando no hay un servicio de envío configurado. */
-  demoMode: boolean;
+  /** false mientras Resend no esté configurado en el servidor. */
+  emailEnabled: boolean;
 };
 
-export function ContactForm({ demoMode }: ContactFormProps) {
+const allTouched = Object.fromEntries(contactFieldNames.map((field) => [field, true])) as Record<ContactField, boolean>;
+
+export function ContactForm({ emailEnabled }: ContactFormProps) {
   const [state, formAction, pending] = useActionState(submitContact, initialState);
   const [clientErrors, setClientErrors] = useState<ContactErrors>({});
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
@@ -64,6 +69,10 @@ export function ContactForm({ demoMode }: ContactFormProps) {
   if (state !== lastState) {
     setLastState(state);
     if (state.status === "invalid") setClientErrors(state.errors);
+    if (state.status === "sent") {
+      setClientErrors({});
+      setTouched({});
+    }
   }
 
   const errors = clientErrors;
@@ -93,9 +102,9 @@ export function ContactForm({ demoMode }: ContactFormProps) {
     const form = event.currentTarget;
     const nextErrors = validateContact(readContactForm(new FormData(form)));
     setClientErrors(nextErrors);
-    setTouched({ name: true, email: true, projectType: true, message: true });
+    setTouched(allTouched);
 
-    const firstInvalid = (Object.keys(nextErrors) as ContactField[])[0];
+    const firstInvalid = contactFieldNames.find((field) => nextErrors[field]);
     if (firstInvalid) {
       form.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
       return;
@@ -113,18 +122,20 @@ export function ContactForm({ demoMode }: ContactFormProps) {
       ref={formRef}
       onSubmit={handleSubmit}
       noValidate
-      aria-describedby={demoMode ? "contact-demo-note" : undefined}
+      aria-describedby={emailEnabled ? undefined : "contact-email-note"}
+      aria-busy={pending}
       className="relative rounded-[1.75rem] border border-snow/[0.08] bg-carbon-900/80 p-6 shadow-[0_40px_120px_-60px_rgb(139_92_246/0.5)] backdrop-blur sm:p-8 lg:p-10"
     >
-      {demoMode ? (
+      {!emailEnabled ? (
         <div
-          id="contact-demo-note"
+          id="contact-email-note"
           className="mb-8 flex gap-3 rounded-xl border border-azure/30 bg-azure/[0.07] p-4 text-sm leading-relaxed text-snow/85"
         >
           <Info className="mt-0.5 size-4 shrink-0 text-azure" aria-hidden="true" />
           <p>
-            <strong className="font-medium text-snow">Formulario en modo demostración.</strong> Valida los
-            datos, pero todavía no está conectado a un servicio de correo, así que los mensajes no se envían.
+            <strong className="font-medium text-snow">El envío por correo todavía no está habilitado.</strong>{" "}
+            Los mensajes de este formulario aún no se envían. Mientras tanto, puedes escribirme directamente por
+            WhatsApp.
           </p>
         </div>
       ) : null}
@@ -138,7 +149,7 @@ export function ContactForm({ demoMode }: ContactFormProps) {
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block text-sm text-snow/90">
-            Nombre <span className="text-violet-soft" aria-hidden="true">*</span>
+            Nombre completo <span className="text-violet-soft" aria-hidden="true">*</span>
           </label>
           <input
             id="name"
@@ -147,7 +158,7 @@ export function ContactForm({ demoMode }: ContactFormProps) {
             autoComplete="name"
             required
             maxLength={limits.name.max}
-            placeholder="Tu nombre"
+            placeholder="Tu nombre y apellido"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={describedBy("name")}
             onBlur={handleBlur}
@@ -179,7 +190,7 @@ export function ContactForm({ demoMode }: ContactFormProps) {
           <FieldError id="email-error" message={errors.email} />
         </div>
 
-        <div className="sm:col-span-2">
+        <div>
           <label htmlFor="projectType" className="mb-2 block text-sm text-snow/90">
             Tipo de proyecto <span className="text-violet-soft" aria-hidden="true">*</span>
           </label>
@@ -218,9 +229,29 @@ export function ContactForm({ demoMode }: ContactFormProps) {
           <FieldError id="projectType-error" message={errors.projectType} />
         </div>
 
+        <div>
+          <label htmlFor="budget" className="mb-2 block text-sm text-snow/90">
+            Presupuesto aproximado <span className="text-haze">(opcional)</span>
+          </label>
+          <input
+            id="budget"
+            name="budget"
+            type="text"
+            autoComplete="off"
+            maxLength={limits.budget.max}
+            placeholder="Ej. 500 USD o por definir"
+            aria-invalid={Boolean(errors.budget)}
+            aria-describedby={describedBy("budget")}
+            onBlur={handleBlur}
+            onChange={handleChange}
+            className={cn(fieldClasses(Boolean(errors.budget)), "h-13")}
+          />
+          <FieldError id="budget-error" message={errors.budget} />
+        </div>
+
         <div className="sm:col-span-2">
           <label htmlFor="message" className="mb-2 block text-sm text-snow/90">
-            Mensaje <span className="text-violet-soft" aria-hidden="true">*</span>
+            Descripción del proyecto <span className="text-violet-soft" aria-hidden="true">*</span>
           </label>
           <textarea
             id="message"
@@ -238,7 +269,7 @@ export function ContactForm({ demoMode }: ContactFormProps) {
           />
           <FieldError id="message-error" message={errors.message} />
           <p id="message-hint" className="mt-2 text-xs text-haze">
-            Mínimo {limits.message.min} caracteres.
+            Entre {limits.message.min} y {limits.message.max} caracteres.
           </p>
         </div>
       </div>
@@ -247,33 +278,71 @@ export function ContactForm({ demoMode }: ContactFormProps) {
         <p className="text-xs text-haze">
           <span className="text-violet-soft" aria-hidden="true">*</span> Campos obligatorios
         </p>
-        <button type="submit" disabled={pending} className={buttonClasses("primary", "w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto")}>
-          {pending ? "Enviando…" : "Enviar mensaje"}
-          <Send className="size-4 transition-transform duration-300 group-hover/button:translate-x-0.5" aria-hidden="true" />
+        <button
+          type="submit"
+          disabled={pending}
+          className={buttonClasses("primary", "w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto")}
+        >
+          {pending ? (
+            <>
+              Enviando…
+              <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+            </>
+          ) : (
+            <>
+              Enviar mensaje
+              <Send className="size-4 transition-transform duration-300 group-hover/button:translate-x-0.5" aria-hidden="true" />
+            </>
+          )}
         </button>
       </div>
 
-      <div aria-live="polite" role="status" className="empty:hidden mt-6">
-        {state.status === "demo" ? (
-          <p className="flex gap-3 rounded-xl border border-azure/30 bg-azure/[0.07] p-4 text-sm leading-relaxed text-snow/85">
-            <Info className="mt-0.5 size-4 shrink-0 text-azure" aria-hidden="true" />
-            Los datos son válidos, pero el mensaje <strong className="font-medium text-snow">no se ha enviado</strong>:
-            este formulario aún está en modo demostración.
-          </p>
-        ) : null}
-        {state.status === "sent" ? (
-          <p className="flex gap-3 rounded-xl border border-violet/40 bg-violet/10 p-4 text-sm text-snow/90">
+      <div aria-live="polite" role="status" className="mt-6 empty:hidden">
+        {pending ? <p className="sr-only">Enviando tu mensaje…</p> : null}
+        {!pending && state.status === "sent" ? (
+          <div className="flex gap-3 rounded-xl border border-violet/40 bg-violet/10 p-4 text-sm leading-relaxed text-snow/90">
             <Check className="mt-0.5 size-4 shrink-0 text-violet-soft" aria-hidden="true" />
-            Mensaje enviado. Gracias por escribir, te responderé lo antes posible.
-          </p>
+            <p>
+              <strong className="font-medium text-snow">Mensaje enviado.</strong> Gracias por escribir: revisaré tu
+              proyecto y te responderé al correo que indicaste.
+            </p>
+          </div>
         ) : null}
-        {state.status === "error" ? (
-          <p className="flex gap-3 rounded-xl border border-[#f87171]/40 bg-[#f87171]/10 p-4 text-sm text-snow/90">
-            <CircleAlert className="mt-0.5 size-4 shrink-0 text-[#fca5a5]" aria-hidden="true" />
-            No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.
-          </p>
+        {!pending && state.status === "unavailable" ? (
+          <StatusWithWhatsapp tone="info">
+            <strong className="font-medium text-snow">Tu mensaje no se ha enviado:</strong> el servicio de correo
+            todavía no está habilitado. Tus datos siguen en el formulario. Puedes escribirme por WhatsApp.
+          </StatusWithWhatsapp>
+        ) : null}
+        {!pending && state.status === "error" ? (
+          <StatusWithWhatsapp tone="error">
+            <strong className="font-medium text-snow">No se pudo enviar el mensaje.</strong> Tus datos siguen en el
+            formulario: inténtalo de nuevo en unos minutos o escríbeme por WhatsApp.
+          </StatusWithWhatsapp>
         ) : null}
       </div>
+
     </form>
+  );
+}
+
+function StatusWithWhatsapp({ tone, children }: { tone: "info" | "error"; children: ReactNode }) {
+  const Icon = tone === "error" ? CircleAlert : Info;
+  return (
+    <div
+      className={cn(
+        "flex gap-3 rounded-xl border p-4 text-sm leading-relaxed text-snow/90",
+        tone === "error" ? "border-[#f87171]/40 bg-[#f87171]/10" : "border-azure/30 bg-azure/[0.07]",
+      )}
+    >
+      <Icon
+        className={cn("mt-0.5 size-4 shrink-0", tone === "error" ? "text-[#fca5a5]" : "text-azure")}
+        aria-hidden="true"
+      />
+      <div>
+        <p>{children}</p>
+        <WhatsappLink className="mt-4 min-h-11 w-full sm:w-auto" />
+      </div>
+    </div>
   );
 }

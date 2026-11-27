@@ -34,9 +34,23 @@ export const siteConfig = {
    * solo cuando existan: el sitio no muestra enlaces vacíos ni ficticios.
    */
   socials: [{ label: "GitHub", href: "https://github.com/CallMeSteph" }] satisfies SocialLink[],
-  /** Correo público de contacto. Déjalo en null hasta tener uno confirmado. */
-  email: null as string | null,
+  /**
+   * WhatsApp profesional (público). El correo de recepción NO va aquí: es privado
+   * y solo se lee en el servidor desde CONTACT_TO_EMAIL.
+   */
+  whatsapp: {
+    /** Número internacional sin espacios ni símbolos. */
+    number: "51913532059",
+    display: "+51 913 532 059",
+    message:
+      "¡Hola, Steph! 👋 Encontré tu portafolio CallMeSteph y me interesa desarrollar un proyecto web contigo. Me gustaría contarte mi idea, conocer tus servicios y conversar sobre cómo podríamos llevarla a cabo.",
+  },
 } as const;
+
+/** Enlace oficial wa.me con el mensaje precargado codificado para URL. */
+export const whatsappUrl = `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(
+  siteConfig.whatsapp.message,
+)}`;
 
 export const navItems = [
   { label: "Inicio", href: "#inicio", id: "inicio" },

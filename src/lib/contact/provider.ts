@@ -1,47 +1,63 @@
 import "server-only";
 
+import { Resend } from "resend";
+
+import { buildHtml, buildSubject, buildText, formatReceivedAt } from "./email";
 import type { ContactFields } from "./schema";
 
 /**
- * Punto de integración con un servicio real de envío.
+ * Envío de mensajes con Resend. Toda la configuración es privada y se lee
+ * únicamente en el servidor:
  *
- * Mientras no exista CONTACT_WEBHOOK_URL, el formulario funciona en modo
- * demostración: valida los datos pero NO envía nada y lo comunica al usuario.
- *
- * Para activarlo, define CONTACT_WEBHOOK_URL con un endpoint que acepte un POST
- * JSON (Formspree, Make, Zapier, una API propia…). Si el servicio requiere un
- * token, usa CONTACT_WEBHOOK_TOKEN (se envía como Authorization: Bearer).
- * También puedes sustituir esta función por un SDK (Resend, Postmark…).
+ * - RESEND_API_KEY      Clave API de Resend.
+ * - CONTACT_TO_EMAIL    Correo privado que recibe los mensajes (nunca se muestra).
+ * - CONTACT_FROM_EMAIL  Remitente de un dominio verificado en Resend,
+ *                       p. ej. "CallMeSteph <contacto@tu-dominio.com>".
  */
 
-export function isContactProviderConfigured(): boolean {
-  return Boolean(process.env.CONTACT_WEBHOOK_URL?.trim());
+type ResendConfig = { apiKey: string; to: string; from: string };
+
+function readConfig(): ResendConfig | null {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const to = process.env.CONTACT_TO_EMAIL?.trim();
+  const from = process.env.CONTACT_FROM_EMAIL?.trim();
+  if (!apiKey || !to || !from) return null;
+  return { apiKey, to, from };
 }
 
+export function isContactProviderConfigured(): boolean {
+  return readConfig() !== null;
+}
+
+export class ContactDeliveryError extends Error {
+  constructor(
+    readonly code: string,
+    readonly statusCode: number | null,
+  ) {
+    super(`Resend rechazó el envío (${code}${statusCode ? `, ${statusCode}` : ""}).`);
+    this.name = "ContactDeliveryError";
+  }
+}
+
+/** Envía el mensaje y solo resuelve cuando Resend confirma el envío con un id. */
 export async function deliverContactMessage(fields: ContactFields): Promise<void> {
-  const endpoint = process.env.CONTACT_WEBHOOK_URL?.trim();
-  if (!endpoint) throw new Error("CONTACT_WEBHOOK_URL no está configurada.");
+  const config = readConfig();
+  if (!config) throw new ContactDeliveryError("not_configured", null);
 
-  const token = process.env.CONTACT_WEBHOOK_TOKEN?.trim();
+  const receivedAt = formatReceivedAt(new Date());
+  const resend = new Resend(config.apiKey);
 
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    body: JSON.stringify({
-      name: fields.name.trim(),
-      email: fields.email.trim(),
-      projectType: fields.projectType,
-      message: fields.message.trim(),
-      source: "callmesteph-portfolio",
-    }),
-    signal: AbortSignal.timeout(10_000),
+  const { data, error } = await resend.emails.send({
+    from: config.from,
+    to: [config.to],
+    // La respuesta va al visitante, nunca al correo privado de recepción.
+    replyTo: fields.email,
+    subject: buildSubject(fields),
+    html: buildHtml(fields, receivedAt),
+    text: buildText(fields, receivedAt),
+    tags: [{ name: "source", value: "portfolio_contact" }],
   });
 
-  if (!response.ok) {
-    throw new Error(`El servicio de contacto respondió con el estado ${response.status}.`);
-  }
+  if (error) throw new ContactDeliveryError(error.name, error.statusCode);
+  if (!data?.id) throw new ContactDeliveryError("missing_id", null);
 }

@@ -1,7 +1,8 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { GithubIcon } from "@/components/ui/GithubIcon";
 import { Serif } from "@/components/ui/Serif";
+import { WhatsappLink } from "@/components/ui/WhatsappLink";
 import { siteConfig } from "@/config/site";
 import { isContactProviderConfigured } from "@/lib/contact/provider";
 import { revealDelay } from "@/lib/reveal";
@@ -9,7 +10,7 @@ import { revealDelay } from "@/lib/reveal";
 import { ContactForm } from "./ContactForm";
 
 export function Contact() {
-  const demoMode = !isContactProviderConfigured();
+  const emailEnabled = isContactProviderConfigured();
 
   return (
     <section
@@ -40,22 +41,22 @@ export function Contact() {
             Revisaré tu propuesta y te responderé con los siguientes pasos.
           </p>
 
-          {siteConfig.email || siteConfig.socials.length > 0 ? (
-            <ul className="mt-12 space-y-1 border-t border-snow/[0.08] pt-6" data-reveal style={revealDelay(220)}>
-              {siteConfig.email ? (
-                <li>
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="group flex items-center justify-between gap-4 py-3 text-snow transition-colors hover:text-violet-soft"
-                  >
-                    <span className="flex items-center gap-3">
-                      <Mail className="size-5" aria-hidden="true" />
-                      {siteConfig.email}
-                    </span>
-                    <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </a>
-                </li>
-              ) : null}
+          <div
+            className="mt-12 rounded-2xl border border-snow/[0.08] bg-carbon-850/60 p-6"
+            data-reveal
+            style={revealDelay(200)}
+          >
+            <p className="eyebrow">¿Prefieres conversar?</p>
+            <p className="mt-3 text-pretty text-sm leading-relaxed text-mist">
+              Escríbeme por WhatsApp y cuéntame tu idea. Se abrirá un chat con un mensaje inicial que puedes editar
+              antes de enviarlo.
+            </p>
+            <WhatsappLink className="mt-5 w-full sm:w-auto">Escribir por WhatsApp</WhatsappLink>
+            <p className="mt-3 font-mono text-xs text-haze">{siteConfig.whatsapp.display}</p>
+          </div>
+
+          {siteConfig.socials.length > 0 ? (
+            <ul className="mt-8 space-y-1 border-t border-snow/[0.08] pt-4" data-reveal style={revealDelay(240)}>
               {siteConfig.socials.map((social) => (
                 <li key={social.href}>
                   <a
@@ -78,7 +79,7 @@ export function Contact() {
         </div>
 
         <div className="lg:col-span-7" data-reveal style={revealDelay(140)}>
-          <ContactForm demoMode={demoMode} />
+          <ContactForm emailEnabled={emailEnabled} />
         </div>
       </div>
     </section>

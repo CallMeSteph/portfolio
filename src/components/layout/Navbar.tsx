@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { buttonClasses } from "@/components/ui/ButtonLink";
 import { Logo } from "@/components/ui/Logo";
+import { WhatsappLink } from "@/components/ui/WhatsappLink";
 import { navItems } from "@/config/site";
 import { cn } from "@/lib/cn";
 
@@ -135,6 +136,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <WhatsappLink variant="icon" />
           <a href="#contacto" className={buttonClasses("primary", "min-h-10 px-5 max-sm:hidden")}>
             Hablemos
           </a>
@@ -174,9 +176,12 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <a href="#contacto" onClick={() => close()} className={buttonClasses("primary", "w-full")}>
-            Hablemos
-          </a>
+          <div className="flex flex-col gap-3">
+            <a href="#contacto" onClick={() => close()} className={buttonClasses("primary", "w-full")}>
+              Hablemos
+            </a>
+            <WhatsappLink className="w-full" onClick={() => close()} />
+          </div>
         </div>
       </div>
     </header>
