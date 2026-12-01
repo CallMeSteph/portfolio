@@ -53,9 +53,15 @@ export const whatsappUrl = `https://wa.me/${siteConfig.whatsapp.number}?text=${e
 )}`;
 
 export const navItems = [
-  { label: "Inicio", href: "#inicio", id: "inicio" },
-  { label: "Proyectos", href: "#proyectos", id: "proyectos" },
-  { label: "Servicios", href: "#servicios", id: "servicios" },
-  { label: "Sobre mí", href: "#sobre-mi", id: "sobre-mi" },
-  { label: "Contacto", href: "#contacto", id: "contacto" },
+  { label: "Inicio", href: "/" },
+  { label: "Proyectos", href: "/projects" },
+  { label: "Servicios", href: "/services" },
+  { label: "Sobre mí", href: "/about" },
+  { label: "Contacto", href: "/contact" },
 ] as const;
+
+/** true si la ruta actual pertenece a la sección del enlace. */
+export function isActivePath(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}

@@ -12,7 +12,7 @@ export function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="noise relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-28 lg:pt-32"
+      className="noise relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-28 lg:min-h-[92svh] lg:pt-32"
     >
       {/* Fondo */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -33,7 +33,7 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-8 text-balance text-[2.6rem] font-medium leading-[0.98] tracking-[-0.045em] text-snow sm:text-6xl lg:text-[4.6rem] xl:text-[5.4rem]"
+            className="t-display mt-8 text-snow"
             data-reveal
             style={revealDelay(80)}
           >
@@ -42,7 +42,7 @@ export function Hero() {
           </h1>
 
           <p
-            className="mt-8 max-w-xl text-pretty text-base leading-relaxed text-mist sm:text-lg"
+            className="t-lead mt-8 max-w-xl text-mist"
             data-reveal
             style={revealDelay(160)}
           >
@@ -55,12 +55,12 @@ export function Hero() {
             data-reveal
             style={revealDelay(240)}
           >
-            <ButtonLink href="#proyectos">
+            <ButtonLink href="/projects">
               Ver proyectos
               <ArrowRight className="size-4 transition-transform duration-300 group-hover/button:translate-x-0.5" aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="#contacto" variant="secondary">
-              Hablemos
+            <ButtonLink href="/contact" variant="secondary">
+              Hablemos de tu proyecto
             </ButtonLink>
           </div>
 
@@ -87,8 +87,8 @@ export function Hero() {
       <div className="container-x flex items-end justify-between border-t border-snow/[0.07] py-6">
         <p className="eyebrow hidden sm:block">{siteConfig.tagline}</p>
         <a
-          href="#proyectos"
-          aria-label="Desplázate a proyectos"
+          href="#destacados"
+          aria-label="Desplázate a los proyectos destacados"
           className="group flex items-center gap-3 text-xs text-mist transition-colors hover:text-snow"
         >
           <span aria-hidden="true" className="relative flex h-9 w-5 justify-center rounded-full border border-snow/20 pt-2">

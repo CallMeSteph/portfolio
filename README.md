@@ -4,7 +4,7 @@ Portafolio profesional de **CallMeSteph**, desarrollador web independiente.
 
 > *Design with purpose. Built to make an impact.*
 
-Sitio de una sola página con estética dark premium (negro carbón + violeta eléctrico), diseño editorial y orientación a captar clientes.
+Sitio multipágina con estética dark premium (negro carbón + violeta eléctrico), diseño editorial y orientación a captar clientes.
 
 ## Tecnologías
 
@@ -17,33 +17,47 @@ Sitio de una sola página con estética dark premium (negro carbón + violeta el
 
 No se usan otras dependencias de ejecución.
 
-## Secciones
+## Rutas
 
-| Sección | Contenido |
+| Ruta | Contenido |
 | --- | --- |
-| Navbar | Logotipo tipográfico, navegación por secciones con indicador activo, acceso a WhatsApp, CTA «Hablemos», menú móvil accesible (Escape, foco atrapado, bloqueo de scroll) |
-| Hero | Titular, descripción, CTAs «Ver proyectos» y «Hablemos», composición visual diseño + código e indicador de scroll |
-| Proyectos | Tres casos publicados — **NOVA COFFEE** (gastronomía), **ATELIER** (arquitectura e interiorismo) y **FORME** (e-commerce) — con capturas reales en escritorio y móvil, categoría, funcionalidades, tecnologías y enlaces al sitio y al código. Identificados como proyectos conceptuales. Datos en `src/data/projects.ts` |
-| Servicios | Landing pages, websites para negocios, tiendas online, rediseño web y webs personales |
-| Filosofía | Diseño premium, experiencia de usuario y enfoque comercial |
-| Proceso | Descubrimiento, diseño, desarrollo y lanzamiento |
-| Sobre mí | Presentación de CallMeSteph y enlace a GitHub |
-| Contacto | Formulario real con Resend (validación en cliente y servidor) y acceso directo a WhatsApp |
-| Footer | Marca, navegación secundaria, perfiles, derechos y «Crafted by CallMeSteph» |
+| `/` | Hero, proyectos destacados (composición tipo bento), propuesta de valor (sección clara), resumen de servicios, vista previa del proceso y CTA final |
+| `/projects` | Galería editorial de NOVA COFFEE, ATELIER y FORME con capturas reales, índice y enlaces a cada caso |
+| `/projects/[slug]` | Caso de estudio: cabecera con datos y enlaces, portada, concepto y objetivo, dirección visual (paleta y tipografía reales del proyecto), vista móvil, funcionalidades, navegación anterior/siguiente y CTA. Slugs: `nova-coffee`, `atelier-studio`, `forme-store` |
+| `/services` | Los cinco servicios (qué es, para quién, qué resuelve, qué recibes, capacidades), con CTA que preselecciona el servicio en el formulario, y el proceso completo |
+| `/about` | Presentación, filosofía, forma de trabajar y valores |
+| `/contact` | Formulario (Resend), WhatsApp y próximos pasos. Acepta `?servicio=<slug>` para preseleccionar el tipo de proyecto |
+| 404 | Página propia. Los slugs desconocidos de `/projects/[slug]` devuelven un 404 real |
+
+Además: `sitemap.xml` (todas las páginas y casos), `robots.txt`, imagen Open Graph/Twitter y metadatos propios por página (título, descripción, canónica, Open Graph y Twitter).
+
+Los proyectos son **conceptos de portafolio** (marcas ficticias) y así se indica en las tarjetas, en la galería y en cada caso de estudio.
+
+## Sistema de diseño
+
+- **Color**: carbón `#101014` como base, superficies elevadas (`carbon-850/800`), una superficie clara (`paper #F5F5F7` con tinta `#101014`) usada de forma selectiva para dar ritmo, violeta `#8B5CF6` como acento y azul `#3B82F6` solo como detalle. Tokens en `src/app/globals.css`.
+- **Tipografía** (tres familias con funciones fijas): Geist para titulares, texto e interfaz; Instrument Serif en itálica para acentos editoriales dentro de titulares; Geist Mono para etiquetas y metadatos. Escala en las clases `t-display`, `t-h1`, `t-h2`, `t-h3`, `t-lead` y `t-body` (tamaños fluidos con `clamp`).
+- **Movimiento**: revelados suaves al hacer scroll (un único `IntersectionObserver`, que se reinicia en cada ruta) y transiciones de hover y foco. Todo se desactiva con `prefers-reduced-motion`.
 
 ## Estructura
 
 ```
 src/
-├── app/                 # layout, página, robots, sitemap, imagen OG, icono
+├── app/                   # Rutas, layout, metadatos, sitemap, robots, imagen OG, 404
+│   ├── projects/[slug]/   # Casos de estudio (generateStaticParams)
+│   └── services/ about/ contact/
+├── assets/projects/       # Capturas reales de los proyectos (WebP)
 ├── components/
-│   ├── layout/          # Navbar, Footer
-│   ├── sections/        # Hero, Projects, Services, Philosophy, Process, About, Contact
-│   └── ui/              # Logo, ButtonLink, WhatsappLink, SectionHeading, RevealObserver…
-├── config/site.ts       # Marca, navegación, perfiles, WhatsApp y URL del sitio
-├── data/                # Proyectos, servicios, pilares y proceso
+│   ├── layout/            # Navbar (estado activo por ruta), Footer
+│   ├── home/              # Secciones de la portada
+│   ├── projects/          # Tarjetas, galería, marcos de navegador y móvil
+│   ├── contact/           # Formulario y tarjeta de WhatsApp
+│   └── ui/                # Botones, cabeceras de página, CTA, tipografía…
+├── config/site.ts         # Marca, navegación, perfiles, WhatsApp y URL del sitio
+├── data/                  # Proyectos, servicios, proceso y principios
 └── lib/
-    ├── contact/         # Validación, Server Action, envío con Resend y plantilla del correo
+    ├── contact/           # Validación, Server Action, envío con Resend y plantilla del correo
+    ├── metadata.ts        # Metadatos por página
     ├── cn.ts
     └── reveal.ts
 ```
@@ -64,8 +78,8 @@ Scripts disponibles:
 npm run dev     # entorno de desarrollo
 npm run build   # build de producción
 npm run start   # servir el build
-npm run lint    # ESLint
-npx tsc --noEmit
+npm run lint       # ESLint
+npm run typecheck  # genera los tipos de rutas y ejecuta tsc
 ```
 
 ## Configuración
@@ -78,7 +92,7 @@ npx tsc --noEmit
 | `CONTACT_TO_EMAIL` | Solo servidor | Correo privado que recibe los mensajes. Nunca se muestra en el sitio |
 | `CONTACT_FROM_EMAIL` | Solo servidor | Remitente de un dominio verificado en Resend, p. ej. `CallMeSteph <contacto@tu-dominio.com>` |
 
-Las variables se leen durante el build (la sección de contacto se prerenderiza): después de cambiarlas, vuelve a desplegar el sitio. La Server Action vuelve a comprobarlas en cada envío.
+Las variables se leen durante el build (la página `/contact` se prerenderiza): después de cambiarlas, vuelve a desplegar el sitio. La Server Action vuelve a comprobarlas en cada envío.
 
 Nunca subas valores reales al repositorio: `.env.example` solo contiene nombres y valores de ejemplo, y los archivos `.env*` reales están ignorados por Git.
 
@@ -88,7 +102,7 @@ Por defecto el sitio **no se indexa**: `robots.txt` bloquea todo y las páginas 
 
 ### Contacto
 
-**WhatsApp.** El número público y el mensaje precargado están en `src/config/site.ts` (`whatsapp`). El enlace usa `https://wa.me/<número>?text=<mensaje codificado>` y se muestra en la navbar, el menú móvil, la sección de contacto y los mensajes de estado del formulario. Solo abre el chat: el envío lo decide siempre la persona.
+**WhatsApp.** El número público y el mensaje precargado están en `src/config/site.ts` (`whatsapp`). El enlace usa `https://wa.me/<número>?text=<mensaje codificado>` y se muestra en la navbar, el menú móvil, el CTA final de cada página, el pie de página, `/contact` y los mensajes de estado del formulario. Solo abre el chat: el envío lo decide siempre la persona.
 
 **Formulario (Resend).** Flujo: validación en el navegador → Server Action `submitContact` (`src/lib/contact/actions.ts`) → validación en servidor → envío con Resend (`src/lib/contact/provider.ts`).
 
@@ -110,7 +124,7 @@ En local, copia `.env.example` a `.env.local` y rellena los valores reales.
 
 ### Añadir proyectos y perfiles
 
-- **Proyectos**: añade un objeto en `src/data/projects.ts` y sus capturas en `src/assets/projects/` (escritorio 1920 × 1200 y móvil 780 × 1688, en WebP). La sección se adapta sola: `layout: "split"` alterna imagen y texto; `layout: "wide"` muestra la imagen a todo el ancho. Las capturas se importan de forma estática, así que `next/image` genera variantes AVIF/WebP y un placeholder difuminado.
+- **Proyectos**: añade un objeto en `src/data/projects.ts` y sus capturas en `src/assets/projects/` (escritorio 1920 × 1200 y móvil 780 × 1688, en WebP). La galería, el caso de estudio (`/projects/<slug>`), la navegación entre proyectos, el pie de página y el sitemap se generan solos. En la galería, `layout: "split"` alterna imagen y texto y `layout: "wide"` muestra la imagen a todo el ancho. Las capturas se importan de forma estática, así que `next/image` genera variantes AVIF/WebP y un placeholder difuminado.
 - **Perfiles**: edita `socials` en `src/config/site.ts`. Solo se muestran los que existen.
 
 ## Accesibilidad y rendimiento
@@ -118,7 +132,9 @@ En local, copia `.env.example` a `.env.local` y rellena los valores reales.
 - HTML semántico, enlace «Saltar al contenido», etiquetas y mensajes de error asociados a los campos, `aria-live` y `aria-busy` para el estado del formulario.
 - Navegación completa por teclado con estados `focus-visible`.
 - Respeta `prefers-reduced-motion`; sin JavaScript el contenido sigue siendo visible.
-- Página prerenderizada como estática; la interactividad se limita a la navbar, el formulario y un único `IntersectionObserver`.
+- Todas las rutas se prerenderizan como estáticas; la interactividad se limita a la navbar, el formulario y un único `IntersectionObserver`.
+- Cabeceras de seguridad en `next.config.ts` (nosniff, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS y una CSP mínima sin nonces).
+- `partialPrefetching` está desactivado a propósito para que los slugs desconocidos respondan con un 404 real (con Cache Components no existe `dynamicParams`).
 - Capturas de proyectos optimizadas (WebP de origen, AVIF/WebP responsive con `sizes` y carga diferida); el resto de visuales se construye con CSS.
 
 ---

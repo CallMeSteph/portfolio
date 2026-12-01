@@ -5,7 +5,7 @@
  */
 export function HeroVisual() {
   return (
-    <div aria-hidden="true" className="relative mx-auto aspect-[5/5.2] w-full max-w-[34rem] select-none">
+    <div aria-hidden="true" className="relative mx-auto aspect-[5/5.2] w-full max-w-[20rem] select-none sm:max-w-[28rem] lg:max-w-[34rem]">
       {/* Halo */}
       <div className="absolute inset-[12%] rounded-full bg-violet/25 blur-[90px]" />
 
