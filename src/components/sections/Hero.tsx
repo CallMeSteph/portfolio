@@ -63,6 +63,20 @@ export function Hero() {
               Hablemos
             </ButtonLink>
           </div>
+
+          <ul
+            aria-label="Servicios"
+            className="mt-10 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-haze"
+            data-reveal
+            style={revealDelay(300)}
+          >
+            {["Landing pages", "Webs para negocios", "Tiendas online", "Rediseño web"].map((service) => (
+              <li key={service} className="flex items-center gap-2">
+                <span aria-hidden="true" className="size-1 rounded-full bg-violet/70" />
+                {service}
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="lg:col-span-5" data-reveal style={revealDelay(200)}>

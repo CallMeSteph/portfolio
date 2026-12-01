@@ -23,7 +23,7 @@ No se usan otras dependencias de ejecución.
 | --- | --- |
 | Navbar | Logotipo tipográfico, navegación por secciones con indicador activo, acceso a WhatsApp, CTA «Hablemos», menú móvil accesible (Escape, foco atrapado, bloqueo de scroll) |
 | Hero | Titular, descripción, CTAs «Ver proyectos» y «Hablemos», composición visual diseño + código e indicador de scroll |
-| Proyectos | Caso de estudio de **NOVA COFFEE** (proyecto conceptual, publicado) con enlace al sitio real. La lista se genera desde `src/data/projects.ts` |
+| Proyectos | Tres casos publicados — **NOVA COFFEE** (gastronomía), **ATELIER** (arquitectura e interiorismo) y **FORME** (e-commerce) — con capturas reales en escritorio y móvil, categoría, funcionalidades, tecnologías y enlaces al sitio y al código. Identificados como proyectos conceptuales. Datos en `src/data/projects.ts` |
 | Servicios | Landing pages, websites para negocios, tiendas online, rediseño web y webs personales |
 | Filosofía | Diseño premium, experiencia de usuario y enfoque comercial |
 | Proceso | Descubrimiento, diseño, desarrollo y lanzamiento |
@@ -110,7 +110,7 @@ En local, copia `.env.example` a `.env.local` y rellena los valores reales.
 
 ### Añadir proyectos y perfiles
 
-- **Proyectos**: añade un objeto en `src/data/projects.ts`. La sección se adapta sola y alterna la composición.
+- **Proyectos**: añade un objeto en `src/data/projects.ts` y sus capturas en `src/assets/projects/` (escritorio 1920 × 1200 y móvil 780 × 1688, en WebP). La sección se adapta sola: `layout: "split"` alterna imagen y texto; `layout: "wide"` muestra la imagen a todo el ancho. Las capturas se importan de forma estática, así que `next/image` genera variantes AVIF/WebP y un placeholder difuminado.
 - **Perfiles**: edita `socials` en `src/config/site.ts`. Solo se muestran los que existen.
 
 ## Accesibilidad y rendimiento
@@ -119,7 +119,7 @@ En local, copia `.env.example` a `.env.local` y rellena los valores reales.
 - Navegación completa por teclado con estados `focus-visible`.
 - Respeta `prefers-reduced-motion`; sin JavaScript el contenido sigue siendo visible.
 - Página prerenderizada como estática; la interactividad se limita a la navbar, el formulario y un único `IntersectionObserver`.
-- Visuales construidos con CSS (sin imágenes pesadas).
+- Capturas de proyectos optimizadas (WebP de origen, AVIF/WebP responsive con `sizes` y carga diferida); el resto de visuales se construye con CSS.
 
 ---
 
