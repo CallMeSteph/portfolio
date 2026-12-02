@@ -79,7 +79,7 @@ export default function AboutPage() {
                   <p className="text-sm font-medium text-snow">{siteConfig.name}</p>
                   <p className="font-mono text-xs text-mist">{siteConfig.role} · Independiente</p>
                 </div>
-                <span className="whitespace-nowrap font-mono text-[0.65rem] uppercase tracking-[0.2em] text-violet-soft">
+                <span className="whitespace-nowrap font-mono text-[0.65rem] uppercase tracking-[0.22em] text-violet-soft">
                   Design · Code
                 </span>
               </div>

@@ -15,7 +15,7 @@ export default function NotFound() {
     <section aria-labelledby="not-found-title" className="noise relative isolate overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32">
       <div aria-hidden="true" className="grid-lines absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_30%,black,transparent)]" />
       <div className="container-x max-w-3xl text-center">
-        <p className="font-mono text-xs tracking-[0.3em] text-violet-soft">ERROR 404</p>
+        <p className="font-mono text-xs tracking-[0.22em] text-violet-soft">ERROR 404</p>
         <h1 id="not-found-title" className="t-h1 mt-6 text-snow">
           Esta página <Serif>no existe.</Serif>
         </h1>

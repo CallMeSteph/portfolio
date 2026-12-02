@@ -184,6 +184,7 @@
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.72rem;
+    line-height: 1.5;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--color-mist);

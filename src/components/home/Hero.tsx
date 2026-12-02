@@ -66,7 +66,7 @@ export function Hero() {
 
           <ul
             aria-label="Servicios"
-            className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono sm:mt-10 text-[0.7rem] uppercase tracking-[0.16em] text-haze"
+            className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-haze sm:mt-10"
             data-reveal
             style={revealDelay(300)}
           >
@@ -94,7 +94,7 @@ export function Hero() {
           <span aria-hidden="true" className="relative flex h-9 w-5 justify-center rounded-full border border-snow/20 pt-2">
             <span className="size-1 animate-scroll-dot rounded-full bg-violet-soft" />
           </span>
-          <span className="font-mono uppercase tracking-[0.2em]">Scroll</span>
+          <span className="font-mono uppercase tracking-[0.22em]">Scroll</span>
           <ArrowDown className="size-3.5 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
         </a>
       </div>

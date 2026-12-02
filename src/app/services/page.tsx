@@ -110,7 +110,7 @@ export default function ServicesPage() {
                       {service.capabilities.map((item) => (
                         <li
                           key={item}
-                          className="rounded-full border border-snow/10 px-3 py-1 font-mono text-[0.7rem] text-snow/75"
+                          className="rounded-full border border-snow/10 px-3 py-1 text-xs text-snow/75"
                         >
                           {item}
                         </li>

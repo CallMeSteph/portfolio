@@ -74,7 +74,7 @@ export function Footer() {
           <p>
             © <CurrentYear /> {siteConfig.name}. Todos los derechos reservados.
           </p>
-          <p className="font-mono uppercase tracking-[0.2em]">
+          <p className="font-mono uppercase tracking-[0.22em]">
             Crafted by <span className="text-violet-soft">{siteConfig.name}</span>
           </p>
         </div>

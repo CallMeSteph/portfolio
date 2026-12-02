@@ -68,7 +68,7 @@ export function ProjectCard({ project, index, size = "compact", sizes, className
             Concepto
           </span>
         </div>
-        <h3 className={cn("mt-4 font-medium tracking-[-0.035em] text-snow", feature ? "text-3xl sm:text-4xl" : "text-2xl sm:text-3xl")}>
+        <h3 className={cn("t-h3 mt-4 text-snow", feature && "lg:text-4xl lg:tracking-[-0.035em]")}>
           <Link
             href={`/projects/${project.slug}`}
             className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:underline focus-visible:decoration-violet focus-visible:underline-offset-8"
@@ -77,7 +77,7 @@ export function ProjectCard({ project, index, size = "compact", sizes, className
           </Link>
         </h3>
         <p className="t-body mt-3 max-w-md text-mist">{project.summary}</p>
-        <p className="mt-4 font-mono text-[0.68rem] leading-relaxed text-haze">
+        <p className="mt-4 font-mono text-[0.7rem] leading-relaxed text-haze">
           <span className="sr-only">Tecnologías: </span>
           {project.stack.join(" · ")}
         </p>
