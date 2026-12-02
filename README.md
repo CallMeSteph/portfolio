@@ -21,7 +21,7 @@ No se usan otras dependencias de ejecución.
 
 | Ruta | Contenido |
 | --- | --- |
-| `/` | Hero, proyectos destacados (composición tipo bento), propuesta de valor (sección clara), resumen de servicios, vista previa del proceso y CTA final |
+| `/` | Portada breve: hero (CTA a `/contact` y a `/projects`), proyectos destacados con tecnologías y enlaces al caso y al sitio, presentación compacta de servicios (sección clara, enlaza a `/services`) y CTA final. La filosofía vive en `/about`; los servicios en detalle y el proceso, en `/services` |
 | `/projects` | Galería editorial de NOVA COFFEE, ATELIER y FORME con capturas reales, índice y enlaces a cada caso |
 | `/projects/[slug]` | Caso de estudio: cabecera con datos y enlaces, portada, concepto y objetivo, dirección visual (paleta y tipografía reales del proyecto), vista móvil, funcionalidades, navegación anterior/siguiente y CTA. Slugs: `nova-coffee`, `atelier-studio`, `forme-store` |
 | `/services` | Los cinco servicios (qué es, para quién, qué resuelve, qué recibes, capacidades), con CTA que preselecciona el servicio en el formulario, y el proceso completo |

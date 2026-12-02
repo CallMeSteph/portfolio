@@ -113,7 +113,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </div>
 
         {/* Portada: captura real de escritorio */}
-        <div className="container-x mt-12 pb-16 sm:mt-16 sm:pb-24" data-reveal style={revealDelay(260)}>
+        <div className="container-x mt-10 pb-14 sm:mt-16 sm:pb-24" data-reveal style={revealDelay(260)}>
           <BrowserFrame
             image={project.images.desktop}
             alt={project.images.alt}
@@ -125,7 +125,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </header>
 
       {/* Concepto y dirección visual (superficie clara) */}
-      <section aria-labelledby="concept-title" className="surface-paper py-20 sm:py-28">
+      <section aria-labelledby="concept-title" className="surface-paper py-16 sm:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6" data-reveal>
             <p className="eyebrow">El concepto</p>
@@ -168,8 +168,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </section>
 
       {/* Vista móvil y funcionalidades */}
-      <section aria-labelledby="features-title" className="relative overflow-hidden bg-carbon-850 py-20 sm:py-28">
-        <div className="container-x grid items-center gap-14 md:grid-cols-12 lg:gap-12">
+      <section aria-labelledby="features-title" className="relative overflow-hidden bg-carbon-850 py-16 sm:py-28">
+        <div className="container-x grid items-center gap-10 md:grid-cols-12 lg:gap-12">
           <div className="md:col-span-5 lg:col-span-4" data-reveal>
             <div className="relative mx-auto max-w-[13rem] sm:max-w-[17rem]">
               <span

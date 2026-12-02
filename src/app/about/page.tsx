@@ -23,7 +23,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Presentación */}
-      <section aria-labelledby="about-title" className="noise relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+      <section aria-labelledby="about-title" className="noise relative isolate overflow-hidden pt-28 pb-14 sm:pt-40 sm:pb-28">
         <div aria-hidden="true" className="absolute -top-48 right-[-10%] -z-10 size-[36rem] rounded-full bg-violet/[0.12] blur-[140px]" />
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="order-2 lg:order-1 lg:col-span-7">
@@ -89,7 +89,7 @@ export default function AboutPage() {
       </section>
 
       {/* Filosofía (superficie clara) */}
-      <section aria-labelledby="philosophy-title" className="surface-paper py-20 sm:py-28">
+      <section aria-labelledby="philosophy-title" className="surface-paper py-16 sm:py-28">
         <div className="container-x">
           <p className="eyebrow" data-reveal>
             Filosofía
@@ -98,7 +98,7 @@ export default function AboutPage() {
             Cada sitio debe <Serif>verse excepcional</Serif>, funcionar correctamente y tener un{" "}
             <span className="text-violet-deep">propósito claro.</span>
           </h2>
-          <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+          <ol className="mt-10 grid gap-8 sm:mt-14 sm:gap-10 md:grid-cols-3 md:gap-8">
             {pillars.map((pillar, index) => (
               <li key={pillar.title} className="border-t border-ink-line pt-6" data-reveal style={revealDelay(index * 100)}>
                 <span className="font-mono text-xs text-violet-deep">0{index + 1}</span>
@@ -111,7 +111,7 @@ export default function AboutPage() {
       </section>
 
       {/* Forma de trabajar */}
-      <section aria-labelledby="approach-title" className="py-20 sm:py-28">
+      <section aria-labelledby="approach-title" className="py-16 sm:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4" data-reveal>
             <div className="lg:sticky lg:top-32">

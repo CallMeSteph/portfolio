@@ -45,7 +45,7 @@ export default function ProjectsPage() {
         }
       />
 
-      <div className="container-x space-y-24 pb-8 pt-6 sm:space-y-32 lg:space-y-40">
+      <div className="container-x space-y-20 pb-4 pt-2 sm:pb-8 sm:pt-6 sm:space-y-32 lg:space-y-40">
         {projects.map((project, index) => {
           const splitIndex = projects.slice(0, index).filter((item) => item.layout === "split").length;
           const reversed = project.layout === "split" && splitIndex % 2 === 1;

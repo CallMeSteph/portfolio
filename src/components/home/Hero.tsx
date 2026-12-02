@@ -12,7 +12,7 @@ export function Hero() {
     <section
       id="inicio"
       aria-labelledby="hero-title"
-      className="noise relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-28 lg:min-h-[92svh] lg:pt-32"
+      className="noise relative isolate flex flex-col overflow-hidden pt-24 sm:min-h-[100svh] sm:pt-28 lg:min-h-[92svh] lg:pt-32"
     >
       {/* Fondo */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -21,7 +21,7 @@ export function Hero() {
         <div className="absolute bottom-[-20%] left-[-15%] size-[30rem] rounded-full bg-azure/[0.06] blur-[140px]" />
       </div>
 
-      <div className="container-x grid flex-1 items-center gap-14 pb-16 lg:grid-cols-12 lg:gap-8 lg:pb-24">
+      <div className="container-x grid flex-1 items-center gap-10 pb-12 sm:gap-14 sm:pb-16 lg:grid-cols-12 lg:gap-8 lg:pb-24">
         <div className="lg:col-span-7">
           <p className="flex flex-wrap items-center gap-3" data-reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-violet/30 bg-violet/10 px-3 py-1.5 font-mono text-[0.7rem] tracking-[0.22em] text-violet-soft">
@@ -33,7 +33,7 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="t-display mt-8 text-snow"
+            className="t-display mt-6 text-snow sm:mt-8"
             data-reveal
             style={revealDelay(80)}
           >
@@ -42,31 +42,31 @@ export function Hero() {
           </h1>
 
           <p
-            className="t-lead mt-8 max-w-xl text-mist"
+            className="t-lead mt-6 max-w-xl text-mist sm:mt-8"
             data-reveal
             style={revealDelay(160)}
           >
-            Diseño y desarrollo sitios web modernos para marcas, negocios y personas. Estética premium,
-            experiencia de usuario cuidada y un objetivo claro detrás de cada pantalla.
+            Diseño y desarrollo sitios web a medida para marcas, negocios y personas: estética premium,
+            navegación clara y un objetivo comercial detrás de cada pantalla.
           </p>
 
           <div
-            className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
+            className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center"
             data-reveal
             style={revealDelay(240)}
           >
-            <ButtonLink href="/projects">
-              Ver proyectos
+            <ButtonLink href="/contact">
+              Hablemos de tu proyecto
               <ArrowRight className="size-4 transition-transform duration-300 group-hover/button:translate-x-0.5" aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="/contact" variant="secondary">
-              Hablemos de tu proyecto
+            <ButtonLink href="/projects" variant="secondary">
+              Ver proyectos
             </ButtonLink>
           </div>
 
           <ul
             aria-label="Servicios"
-            className="mt-10 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-haze"
+            className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono sm:mt-10 text-[0.7rem] uppercase tracking-[0.16em] text-haze"
             data-reveal
             style={revealDelay(300)}
           >
@@ -84,7 +84,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="container-x flex items-end justify-between border-t border-snow/[0.07] py-6">
+      <div className="container-x hidden items-end justify-between border-t border-snow/[0.07] py-6 sm:flex">
         <p className="eyebrow hidden sm:block">{siteConfig.tagline}</p>
         <a
           href="#destacados"

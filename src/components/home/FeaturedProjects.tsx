@@ -10,7 +10,7 @@ export function FeaturedProjects() {
   const [featured, ...rest] = projects;
 
   return (
-    <section id="destacados" aria-labelledby="featured-title" className="scroll-mt-16 py-20 sm:py-28">
+    <section id="destacados" aria-labelledby="featured-title" className="scroll-mt-16 py-16 sm:py-28">
       <div className="container-x">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between" data-reveal>
           <div>

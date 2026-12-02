@@ -27,7 +27,7 @@ export default function ContactPage() {
   return (
     <section
       aria-labelledby="contact-title"
-      className="noise relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
+      className="noise relative isolate overflow-hidden pt-28 pb-16 sm:pt-40 sm:pb-28"
     >
       <div aria-hidden="true" className="absolute -bottom-40 left-1/2 -z-10 h-[34rem] w-[70rem] -translate-x-1/2 rounded-full bg-violet/[0.12] blur-[160px]" />
       <div aria-hidden="true" className="absolute -top-48 left-[-10%] -z-10 size-[30rem] rounded-full bg-violet/[0.1] blur-[140px]" />

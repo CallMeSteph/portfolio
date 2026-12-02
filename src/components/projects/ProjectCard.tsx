@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
@@ -77,13 +77,30 @@ export function ProjectCard({ project, index, size = "compact", sizes, className
           </Link>
         </h3>
         <p className="t-body mt-3 max-w-md text-mist">{project.summary}</p>
-        <p className="mt-auto flex items-center gap-2 pt-6 text-sm font-medium text-snow transition-colors group-hover/card:text-violet-soft">
-          Ver caso de estudio
-          <ArrowUpRight
-            className="size-4 transition-transform duration-300 group-hover/card:-translate-y-0.5 group-hover/card:translate-x-0.5"
-            aria-hidden="true"
-          />
+        <p className="mt-4 font-mono text-[0.68rem] leading-relaxed text-haze">
+          <span className="sr-only">Tecnologías: </span>
+          {project.stack.join(" · ")}
         </p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-5">
+          <span
+            aria-hidden="true"
+            className="flex items-center gap-2 text-sm font-medium text-snow transition-colors group-hover/card:text-violet-soft"
+          >
+            Ver caso de estudio
+            <ArrowRight className="size-4 transition-transform duration-300 group-hover/card:translate-x-0.5" />
+          </span>
+          {/* Enlace externo por encima del enlace extendido de la tarjeta */}
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative z-10 inline-flex min-h-11 items-center gap-1.5 text-xs text-mist transition-colors hover:text-snow"
+          >
+            <span className="link-underline">Visitar sitio</span>
+            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            <span className="sr-only">de {project.name} (se abre en una pestaña nueva)</span>
+          </a>
+        </div>
       </div>
     </article>
   );

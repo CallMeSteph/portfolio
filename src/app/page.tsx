@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { Hero } from "@/components/home/Hero";
-import { ProcessPreview } from "@/components/home/ProcessPreview";
-import { ServicesOverview } from "@/components/home/ServicesOverview";
-import { ValueProposition } from "@/components/home/ValueProposition";
+import { ServicesPreview } from "@/components/home/ServicesPreview";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -24,9 +22,7 @@ export default function HomePage() {
     <>
       <Hero />
       <FeaturedProjects />
-      <ValueProposition />
-      <ServicesOverview />
-      <ProcessPreview />
+      <ServicesPreview />
       <CtaBand />
     </>
   );

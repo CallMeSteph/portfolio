@@ -61,7 +61,7 @@ export default function ServicesPage() {
               )}
               data-reveal
             >
-              <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
+              <div className="grid gap-8 p-5 sm:gap-10 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
                 {/* Resumen */}
                 <div className="lg:col-span-5">
                   <div className="flex items-center gap-4">
@@ -74,7 +74,7 @@ export default function ServicesPage() {
                     {service.title}
                   </h2>
                   <p className="t-lead mt-4 text-mist">{service.what}</p>
-                  <ButtonLink href={`/contact?servicio=${service.slug}`} className="mt-8">
+                  <ButtonLink href={`/contact?servicio=${service.slug}`} className="mt-7 w-full sm:mt-8 sm:w-auto">
                     {service.ctaLabel}
                     <ArrowRight
                       className="size-4 transition-transform duration-300 group-hover/button:translate-x-0.5"
@@ -125,7 +125,7 @@ export default function ServicesPage() {
       </div>
 
       {/* Proceso completo (superficie clara para cambiar de ritmo) */}
-      <section id="proceso" aria-labelledby="process-title" className="surface-paper scroll-mt-16 py-20 sm:py-28">
+      <section id="proceso" aria-labelledby="process-title" className="surface-paper scroll-mt-16 py-16 sm:py-28">
         <div className="container-x">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
             <div className="lg:col-span-7">
@@ -142,7 +142,7 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <ol className="relative mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <ol className="relative mt-10 grid gap-8 sm:mt-14 sm:gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             <span
               aria-hidden="true"
               className="absolute left-0 right-0 top-[7px] hidden h-px bg-gradient-to-r from-violet-deep via-ink-line to-transparent lg:block"

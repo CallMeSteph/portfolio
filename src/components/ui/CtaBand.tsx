@@ -20,9 +20,9 @@ export function CtaBand({
   text = "Cuéntame qué necesitas y te propondré cómo llevarlo a cabo: alcance, estructura y próximos pasos.",
 }: CtaBandProps) {
   return (
-    <section aria-labelledby="cta-title" className="container-x py-16 sm:py-24">
+    <section aria-labelledby="cta-title" className="container-x py-12 sm:py-24">
       <div
-        className="noise relative isolate overflow-hidden rounded-[2rem] border border-violet/30 bg-[radial-gradient(120%_140%_at_100%_0%,#6d3fe0_0%,#2a1d5c_38%,#15151b_75%)] px-6 py-14 sm:px-12 sm:py-20 lg:px-16"
+        className="noise relative isolate overflow-hidden rounded-[2rem] border border-violet/30 bg-[radial-gradient(120%_140%_at_100%_0%,#6d3fe0_0%,#2a1d5c_38%,#15151b_75%)] px-6 py-10 sm:px-12 sm:py-20 lg:px-16"
         data-reveal
       >
         <div aria-hidden="true" className="grid-lines absolute inset-0 -z-10 opacity-40 [mask-image:linear-gradient(to_left,black,transparent_70%)]" />
