@@ -23,6 +23,13 @@
 
   --color-azure: #3b82f6;
 
+  /* Superficies claras para ritmo y contraste (uso selectivo) */
+  --color-paper: #f5f5f7;
+  --color-paper-2: #ebebef;
+  --color-ink: #101014;
+  --color-ink-soft: #4a4a55;
+  --color-ink-line: #d9d9e0;
+
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
@@ -117,10 +124,67 @@
     }
   }
 
+  /* ---------- Sistema tipográfico ----------
+     Geist (sans): titulares, texto e interfaz.
+     Instrument Serif (itálica): acentos editoriales dentro de titulares.
+     Geist Mono: etiquetas técnicas y metadatos. */
+  .t-display {
+    font-size: clamp(2.5rem, 1.2rem + 5.4vw, 5.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .t-h1 {
+    font-size: clamp(2.35rem, 1.3rem + 4.2vw, 4.5rem);
+    line-height: 1.01;
+    letter-spacing: -0.042em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .t-h2 {
+    font-size: clamp(1.9rem, 1.25rem + 2.6vw, 3.35rem);
+    line-height: 1.05;
+    letter-spacing: -0.036em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .t-h3 {
+    font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .t-lead {
+    font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.2rem);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  .t-body {
+    font-size: 0.975rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  /* Secciones claras: tipografía y bordes adaptados */
+  .surface-paper {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    color-scheme: light;
+  }
+  .surface-paper .eyebrow {
+    color: var(--color-ink-soft);
+  }
+  .surface-paper :focus-visible {
+    outline-color: var(--color-violet-deep);
+  }
+
   /* Etiquetas monoespaciadas tipo "eyebrow" */
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.72rem;
+    line-height: 1.5;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--color-mist);

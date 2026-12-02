@@ -25,6 +25,7 @@ import {
   contactFieldNames,
 } from "@/lib/contact/schema";
 import { buttonClasses } from "@/components/ui/ButtonLink";
+import { contactTypeForService } from "@/data/service-contact";
 import { WhatsappLink } from "@/components/ui/WhatsappLink";
 import { cn } from "@/lib/cn";
 
@@ -77,6 +78,15 @@ export function ContactForm({ emailEnabled }: ContactFormProps) {
 
   const errors = clientErrors;
   const formRef = useRef<HTMLFormElement>(null);
+
+  // Preselecciona el tipo de proyecto desde ?servicio=<slug> (enlaces de /services).
+  // Se hace en el cliente para que la página siga siendo estática.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("servicio");
+    const type = contactTypeForService(slug);
+    const select = formRef.current?.elements.namedItem("projectType");
+    if (type && select instanceof HTMLSelectElement && !select.value) select.value = type;
+  }, []);
 
   // Limpia el formulario solo cuando el envío real se ha completado.
   useEffect(() => {

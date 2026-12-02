@@ -1,20 +1,29 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { buttonClasses } from "@/components/ui/ButtonLink";
 import { Logo } from "@/components/ui/Logo";
 import { WhatsappLink } from "@/components/ui/WhatsappLink";
-import { navItems } from "@/config/site";
+import { isActivePath, navItems } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 export function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string>(navItems[0].id);
+  const [lastPathname, setLastPathname] = useState(pathname);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+
+  // Cierra el menú al cambiar de ruta (sincronización durante el render, sin efectos).
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setOpen(false);
+  }
 
   // Fondo de la barra al desplazarse
   useEffect(() => {
@@ -24,31 +33,12 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Sección activa
-  useEffect(() => {
-    const sections = navItems
-      .map((item) => document.getElementById(item.id))
-      .filter((section): section is HTMLElement => section !== null);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
   const close = useCallback((returnFocus = false) => {
     setOpen(false);
     if (returnFocus) toggleRef.current?.focus();
   }, []);
 
-  // Menú móvil: Escape, bloqueo de scroll, foco y cierre al pasar a escritorio
+  // Menú móvil: Escape, foco atrapado, bloqueo de scroll y cierre al pasar a escritorio
   useEffect(() => {
     if (!open) return;
 
@@ -90,9 +80,9 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ease-out-expo",
+        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ease-out-expo",
         scrolled || open
-          ? "border-b border-snow/[0.07] bg-carbon/80 backdrop-blur-xl"
+          ? "border-b border-snow/[0.07] bg-carbon/85 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent",
       )}
     >
@@ -104,32 +94,25 @@ export function Navbar() {
       </a>
 
       <nav aria-label="Principal" className="container-x flex h-16 items-center justify-between lg:h-20">
-        <a href="#inicio" className="rounded-md py-2" aria-label="CallMeSteph, volver al inicio">
+        <Link href="/" className="rounded-md py-2" aria-label="CallMeSteph, ir al inicio">
           <Logo />
-        </a>
+        </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-1 rounded-full border border-snow/[0.07] bg-carbon-850/60 p-1 backdrop-blur lg:flex">
           {navItems.map((item) => {
-            const isActive = active === item.id;
+            const active = isActivePath(pathname, item.href);
             return (
-              <li key={item.id}>
-                <a
+              <li key={item.href}>
+                <Link
                   href={item.href}
-                  aria-current={isActive ? "true" : undefined}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-full px-4 py-2 text-sm transition-colors duration-300",
-                    isActive ? "text-snow" : "text-mist hover:text-snow",
+                    "block rounded-full px-4 py-2 text-sm transition-colors duration-300",
+                    active ? "bg-snow/[0.08] text-snow" : "text-mist hover:text-snow",
                   )}
                 >
                   {item.label}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-violet transition-opacity duration-300",
-                      isActive ? "opacity-100" : "opacity-0",
-                    )}
-                  />
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -137,9 +120,9 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <WhatsappLink variant="icon" />
-          <a href="#contacto" className={buttonClasses("primary", "min-h-10 px-5 max-sm:hidden")}>
+          <Link href="/contact" className={buttonClasses("primary", "min-h-10 px-5 max-sm:hidden")}>
             Hablemos
-          </a>
+          </Link>
           <button
             ref={toggleRef}
             type="button"
@@ -160,26 +143,32 @@ export function Navbar() {
         hidden={!open}
         className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-snow/[0.07] bg-carbon lg:hidden"
       >
-        <div className="container-x flex min-h-full flex-col justify-between gap-10 py-10">
+        <div className="container-x flex min-h-full flex-col justify-between gap-10 py-8">
           <ul className="flex flex-col">
-            {navItems.map((item, index) => (
-              <li key={item.id} className="border-b border-snow/[0.07]">
-                <a
-                  href={item.href}
-                  onClick={() => close()}
-                  aria-current={active === item.id ? "true" : undefined}
-                  className="flex items-baseline gap-4 py-5 text-3xl font-medium tracking-tight text-snow transition-colors hover:text-violet-soft"
-                >
-                  <span className="font-mono text-xs text-violet-soft">0{index + 1}</span>
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {navItems.map((item, index) => {
+              const active = isActivePath(pathname, item.href);
+              return (
+                <li key={item.href} className="border-b border-snow/[0.07]">
+                  <Link
+                    href={item.href}
+                    onClick={() => close()}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "flex items-baseline gap-4 py-4 text-[1.75rem] font-medium tracking-tight transition-colors hover:text-violet-soft",
+                      active ? "text-violet-soft" : "text-snow",
+                    )}
+                  >
+                    <span className="font-mono text-xs text-violet-soft">0{index + 1}</span>
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <div className="flex flex-col gap-3">
-            <a href="#contacto" onClick={() => close()} className={buttonClasses("primary", "w-full")}>
-              Hablemos
-            </a>
+            <Link href="/contact" onClick={() => close()} className={buttonClasses("primary", "w-full")}>
+              Hablemos de tu proyecto
+            </Link>
             <WhatsappLink className="w-full" onClick={() => close()} />
           </div>
         </div>

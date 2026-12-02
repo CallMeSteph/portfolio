@@ -1,14 +1,17 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
  * Activa el revelado progresivo de los elementos con [data-reveal].
- * Un único observer para toda la página; sin JS el contenido es visible.
+ * Se vuelve a ejecutar en cada cambio de ruta; sin JS el contenido es visible.
  */
 export function RevealObserver() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)"));
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -25,12 +28,12 @@ export function RevealObserver() {
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
     );
 
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   return null;
 }
