@@ -23,7 +23,10 @@ import {
   type ContactField,
   readContactForm,
   contactFieldNames,
+  cleanContact,
 } from "@/lib/contact/schema";
+import { whatsappUrlForContact } from "@/lib/contact/whatsapp";
+import { WhatsappIcon } from "@/components/ui/WhatsappIcon";
 import { buttonClasses } from "@/components/ui/ButtonLink";
 import { contactTypeForService } from "@/data/service-contact";
 import { WhatsappLink } from "@/components/ui/WhatsappLink";
@@ -65,6 +68,10 @@ export function ContactForm({ emailEnabled }: ContactFormProps) {
   const [clientErrors, setClientErrors] = useState<ContactErrors>({});
   const [touched, setTouched] = useState<Partial<Record<ContactField, boolean>>>({});
   const [lastState, setLastState] = useState(state);
+  /** Enlace de WhatsApp con el último mensaje validado (alternativa al correo). */
+  const [briefUrl, setBriefUrl] = useState<string | null>(null);
+  /** true cuando, sin correo habilitado, se abrió WhatsApp con el mensaje redactado. */
+  const [handedOff, setHandedOff] = useState(false);
 
   // Sincroniza los errores devueltos por el servidor (patrón recomendado sin efectos).
   if (state !== lastState) {
@@ -73,6 +80,7 @@ export function ContactForm({ emailEnabled }: ContactFormProps) {
     if (state.status === "sent") {
       setClientErrors({});
       setTouched({});
+      setBriefUrl(null);
     }
   }
 
@@ -121,6 +129,18 @@ export function ContactForm({ emailEnabled }: ContactFormProps) {
     }
 
     const formData = new FormData(form);
+    const url = whatsappUrlForContact(cleanContact(readContactForm(formData)));
+    setBriefUrl(url);
+
+    if (!emailEnabled) {
+      // Sin servicio de correo: se abre WhatsApp con el mensaje ya redactado.
+      // No se muestra ningún "enviado": la persona confirma el envío en el chat.
+      window.open(url, "_blank", "noopener,noreferrer");
+      setHandedOff(true);
+      return;
+    }
+
+    setHandedOff(false);
     startTransition(() => formAction(formData));
   };
 
@@ -143,9 +163,9 @@ export function ContactForm({ emailEnabled }: ContactFormProps) {
         >
           <Info className="mt-0.5 size-4 shrink-0 text-azure" aria-hidden="true" />
           <p>
-            <strong className="font-medium text-snow">El envío por correo todavía no está habilitado.</strong>{" "}
-            Los mensajes de este formulario aún no se envían. Mientras tanto, puedes escribirme directamente por
-            WhatsApp.
+            <strong className="font-medium text-snow">Este formulario continúa en WhatsApp.</strong> Completa los
+            datos y se abrirá un chat con tu mensaje ya redactado: lo revisas y lo envías tú. El envío por correo aún
+            no está habilitado.
           </p>
         </div>
       ) : null}
@@ -293,7 +313,12 @@ export function ContactForm({ emailEnabled }: ContactFormProps) {
           disabled={pending}
           className={buttonClasses("primary", "w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto")}
         >
-          {pending ? (
+          {!emailEnabled ? (
+            <>
+              <WhatsappIcon className="size-4" />
+              Continuar en WhatsApp
+            </>
+          ) : pending ? (
             <>
               Enviando…
               <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
@@ -318,16 +343,22 @@ export function ContactForm({ emailEnabled }: ContactFormProps) {
             </p>
           </div>
         ) : null}
+        {!emailEnabled && handedOff && briefUrl ? (
+          <StatusWithWhatsapp tone="info" href={briefUrl} cta="Abrir WhatsApp de nuevo">
+            <strong className="font-medium text-snow">Se abrió WhatsApp con tu mensaje.</strong> Para que me llegue,
+            pulsa enviar en el chat. Si no se abrió, usa este botón. Tus datos siguen en el formulario.
+          </StatusWithWhatsapp>
+        ) : null}
         {!pending && state.status === "unavailable" ? (
-          <StatusWithWhatsapp tone="info">
+          <StatusWithWhatsapp tone="info" href={briefUrl ?? undefined}>
             <strong className="font-medium text-snow">Tu mensaje no se ha enviado:</strong> el servicio de correo
             todavía no está habilitado. Tus datos siguen en el formulario. Puedes escribirme por WhatsApp.
           </StatusWithWhatsapp>
         ) : null}
         {!pending && state.status === "error" ? (
-          <StatusWithWhatsapp tone="error">
+          <StatusWithWhatsapp tone="error" href={briefUrl ?? undefined}>
             <strong className="font-medium text-snow">No se pudo enviar el mensaje.</strong> Tus datos siguen en el
-            formulario: inténtalo de nuevo en unos minutos o escríbeme por WhatsApp.
+            formulario: inténtalo de nuevo en unos minutos o envíamelo por WhatsApp, ya redactado.
           </StatusWithWhatsapp>
         ) : null}
       </div>
@@ -336,7 +367,15 @@ export function ContactForm({ emailEnabled }: ContactFormProps) {
   );
 }
 
-function StatusWithWhatsapp({ tone, children }: { tone: "info" | "error"; children: ReactNode }) {
+type StatusWithWhatsappProps = {
+  tone: "info" | "error";
+  children: ReactNode;
+  /** Enlace wa.me con el mensaje del formulario; sin él, se usa el mensaje inicial. */
+  href?: string;
+  cta?: string;
+};
+
+function StatusWithWhatsapp({ tone, children, href, cta }: StatusWithWhatsappProps) {
   const Icon = tone === "error" ? CircleAlert : Info;
   return (
     <div
@@ -351,7 +390,9 @@ function StatusWithWhatsapp({ tone, children }: { tone: "info" | "error"; childr
       />
       <div>
         <p>{children}</p>
-        <WhatsappLink className="mt-4 min-h-11 w-full sm:w-auto" />
+        <WhatsappLink href={href} className="mt-4 min-h-11 w-full sm:w-auto">
+          {cta ?? (href ? "Enviar este mensaje por WhatsApp" : "Escribir por WhatsApp")}
+        </WhatsappLink>
       </div>
     </div>
   );

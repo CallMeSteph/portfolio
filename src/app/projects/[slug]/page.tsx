@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 
 import { BrowserFrame, PhoneFrame } from "@/components/projects/Frames";
+import { ProjectStage } from "@/components/projects/ProjectStage";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { GithubIcon } from "@/components/ui/GithubIcon";
@@ -114,13 +115,21 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
         {/* Portada: captura real de escritorio */}
         <div className="container-x mt-10 pb-14 sm:mt-16 sm:pb-24" data-reveal style={revealDelay(260)}>
-          <BrowserFrame
-            image={project.images.desktop}
-            alt={project.images.alt}
-            host={host}
-            priority
-            sizes="(min-width: 1312px) 1216px, (min-width: 640px) 92vw, 100vw"
-          />
+          <ProjectStage
+            project={project}
+            index={index}
+            className="rounded-[1.25rem] sm:rounded-[2rem]"
+            contentClassName="px-3 pb-4 pt-3 sm:px-10 sm:pb-12 sm:pt-6 lg:px-16 lg:pb-16"
+          >
+            <BrowserFrame
+              image={project.images.desktop}
+              alt={project.images.alt}
+              host={host}
+              tone={project.stage.tone}
+              priority
+              sizes="(min-width: 1312px) 1090px, (min-width: 640px) 86vw, 94vw"
+            />
+          </ProjectStage>
         </div>
       </header>
 
@@ -171,18 +180,15 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       <section aria-labelledby="features-title" className="relative overflow-hidden bg-carbon-850 py-16 sm:py-28">
         <div className="container-x grid items-center gap-10 md:grid-cols-12 lg:gap-12">
           <div className="md:col-span-5 lg:col-span-4" data-reveal>
-            <div className="relative mx-auto max-w-[13rem] sm:max-w-[17rem]">
-              <span
-                aria-hidden="true"
-                className="absolute inset-[-15%] -z-0 rounded-full bg-[var(--project-accent)] opacity-[0.12] blur-[80px]"
-              />
-              <PhoneFrame
-                image={project.images.mobile}
-                alt={project.images.mobileAlt}
-                sizes="17rem"
-                className="relative"
-              />
-            </div>
+            <ProjectStage
+              project={project}
+              index={index}
+              bare
+              className="mx-auto max-w-[22rem] rounded-[1.5rem] sm:rounded-[2rem]"
+              contentClassName="px-[18%] py-8 sm:py-12"
+            >
+              <PhoneFrame image={project.images.mobile} alt={project.images.mobileAlt} sizes="(min-width: 640px) 15rem, 60vw" />
+            </ProjectStage>
           </div>
 
           <div className="md:col-span-7 lg:col-span-7 lg:col-start-6" data-reveal style={revealDelay(100)}>

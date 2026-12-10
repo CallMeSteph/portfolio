@@ -47,10 +47,13 @@ export const siteConfig = {
   },
 } as const;
 
-/** Enlace oficial wa.me con el mensaje precargado codificado para URL. */
-export const whatsappUrl = `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(
-  siteConfig.whatsapp.message,
-)}`;
+/** Enlace oficial wa.me con un mensaje precargado (codificado para URL). */
+export function buildWhatsappUrl(message: string = siteConfig.whatsapp.message): string {
+  return `https://wa.me/${siteConfig.whatsapp.number}?text=${encodeURIComponent(message)}`;
+}
+
+/** Enlace wa.me con el mensaje inicial por defecto. */
+export const whatsappUrl = buildWhatsappUrl();
 
 export const navItems = [
   { label: "Inicio", href: "/" },

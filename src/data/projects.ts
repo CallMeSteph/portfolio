@@ -7,6 +7,27 @@ import formeMobile from "@/assets/projects/forme-store-mobile.webp";
 import novaDesktop from "@/assets/projects/nova-coffee-desktop.webp";
 import novaMobile from "@/assets/projects/nova-coffee-mobile.webp";
 
+/**
+ * Escenario visual de las capturas. Cada proyecto se presenta sobre un fondo
+ * construido con su propia paleta, para que conserve su identidad en lugar de
+ * flotar sobre el fondo carbón del portafolio:
+ * - "editorial": superficie cálida con grano y numeración de página (NOVA COFFEE).
+ * - "blueprint": lienzo claro con retícula y cotas de plano (ATELIER).
+ * - "showroom": suelo claro con línea de horizonte y sombra de estantería (FORME).
+ */
+export type ProjectStage = {
+  pattern: "editorial" | "blueprint" | "showroom";
+  /** Tono del fondo: define el color del cromo del navegador y de los detalles. */
+  tone: "dark" | "light";
+  /** Colores del fondo (tomados de la paleta del proyecto). */
+  from: string;
+  to: string;
+  /** Color de líneas y detalles del escenario. */
+  detail: string;
+  /** Etiqueta breve que se muestra en el escenario (texto real del proyecto). */
+  label: string;
+};
+
 export type ProjectStatus = "Publicado" | "En desarrollo";
 
 /**
@@ -40,6 +61,7 @@ export type Project = {
   layout: ProjectLayout;
   /** Color de acento sutil tomado de la identidad del proyecto. */
   accent: string;
+  stage: ProjectStage;
   images: {
     desktop: StaticImageData;
     mobile: StaticImageData;
@@ -56,7 +78,8 @@ const sharedStack = ["Next.js 16", "React", "TypeScript", "Tailwind CSS v4"];
  * Proyectos del portafolio. Para añadir uno nuevo, agrega un objeto a esta lista
  * y sus capturas en src/assets/projects: la galería, la página de detalle, la
  * navegación entre proyectos y el sitemap se generan automáticamente.
- * Capturas reales: portada en escritorio (1440 × 900) y una pantalla interior en móvil (390 × 844).
+ * Capturas reales en WebP: portada en escritorio (1920 × 1200, 16:10) y una pantalla
+ * interior en móvil (780 × 1688, capturada a 390 × 844 con densidad 2×).
  */
 export const projects: Project[] = [
   {
@@ -96,6 +119,14 @@ export const projects: Project[] = [
     status: "Publicado",
     layout: "split",
     accent: "#c8a27a",
+    stage: {
+      pattern: "editorial",
+      tone: "dark",
+      from: "#3a281e",
+      to: "#2a1d16",
+      detail: "#c9a27e",
+      label: "N.º 01 — La portada",
+    },
     images: {
       desktop: novaDesktop,
       mobile: novaMobile,
@@ -140,6 +171,14 @@ export const projects: Project[] = [
     status: "Publicado",
     layout: "split",
     accent: "#9fb4d9",
+    stage: {
+      pattern: "blueprint",
+      tone: "light",
+      from: "#f4f0e8",
+      to: "#ddd4c4",
+      detail: "#8b6c4a",
+      label: "Architecture · Interiors · Renovation",
+    },
     images: {
       desktop: atelierDesktop,
       mobile: atelierMobile,
@@ -184,6 +223,14 @@ export const projects: Project[] = [
     status: "Publicado",
     layout: "wide",
     accent: "#d6c7a8",
+    stage: {
+      pattern: "showroom",
+      tone: "light",
+      from: "#fcfbf8",
+      to: "#e7e2d8",
+      detail: "#777b64",
+      label: "Autumn — Winter 2026 Collection",
+    },
     images: {
       desktop: formeDesktop,
       mobile: formeMobile,
