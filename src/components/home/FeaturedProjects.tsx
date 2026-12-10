@@ -5,7 +5,7 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { projects } from "@/data/projects";
 import { revealDelay } from "@/lib/reveal";
 
-/** Portada: los proyectos en una composición tipo bento (una pieza grande y dos secundarias). */
+/** Portada: un proyecto destacado a todo el ancho y dos secundarios debajo. */
 export function FeaturedProjects() {
   const [featured, ...rest] = projects;
 
@@ -24,24 +24,24 @@ export function FeaturedProjects() {
           </ArrowLink>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:mt-14 lg:grid-cols-12 lg:grid-rows-2 lg:gap-6">
+        <div className="mt-10 grid gap-5 sm:mt-14 md:grid-cols-2 lg:gap-6">
           {featured ? (
-            <div className="lg:col-span-7 lg:row-span-2" data-reveal>
+            <div className="md:col-span-2" data-reveal>
               <ProjectCard
                 project={featured}
                 index={0}
                 size="feature"
-                sizes="(min-width: 1312px) 680px, (min-width: 1024px) 54vw, 100vw"
+                sizes="(min-width: 1312px) 580px, (min-width: 1024px) 46vw, 85vw"
                 className="h-full"
               />
             </div>
           ) : null}
           {rest.map((project, i) => (
-            <div key={project.slug} className="lg:col-span-5" data-reveal style={revealDelay((i + 1) * 100)}>
+            <div key={project.slug} data-reveal style={revealDelay((i + 1) * 100)}>
               <ProjectCard
                 project={project}
                 index={i + 1}
-                sizes="(min-width: 1312px) 480px, (min-width: 1024px) 38vw, 100vw"
+                sizes="(min-width: 1312px) 480px, (min-width: 1024px) 38vw, 85vw"
                 className="h-full"
               />
             </div>

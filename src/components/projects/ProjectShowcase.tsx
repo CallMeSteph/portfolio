@@ -59,47 +59,66 @@ function Stack({ project }: { project: Project }) {
   );
 }
 
-/** Presentación editorial de un proyecto en la galería /projects. */
+/**
+ * Presentación editorial de un proyecto en la galería /projects.
+ * El orden del DOM (título → capturas → descripción) es el de móvil; en
+ * escritorio la retícula recoloca las capturas junto al texto o encima de él.
+ */
 export function ProjectShowcase({ project, index, reversed }: ProjectShowcaseProps) {
   const number = String(index + 1).padStart(2, "0");
   const titleId = `project-${project.slug}`;
-  const media = (sizes: string, className?: string) => (
-    <Link href={`/projects/${project.slug}`} tabIndex={-1} aria-hidden="true" className={cn("block", className)}>
-      <ProjectMedia project={project} sizes={sizes} />
-    </Link>
-  );
-
-  if (project.layout === "wide") {
-    return (
-      <article id={project.slug} aria-labelledby={titleId} className="group/project scroll-mt-6" data-reveal>
-        {media("(min-width: 1312px) 1216px, (min-width: 640px) 92vw, 100vw")}
-        <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
-            <Meta project={project} number={number} />
-            <h2 id={titleId} className="t-h2 mt-5 text-snow">
-              {project.name}
-            </h2>
-          </div>
-          <div className="flex flex-col gap-7 lg:col-span-6 lg:pt-2">
-            <p className="t-lead text-mist">{project.description}</p>
-            <Stack project={project} />
-            <Actions project={project} />
-          </div>
-        </div>
-      </article>
-    );
-  }
+  const wide = project.layout === "wide";
 
   return (
-    <article id={project.slug} aria-labelledby={titleId} className="group/project scroll-mt-6 grid items-center gap-8 lg:grid-cols-12 lg:gap-14" data-reveal>
-      {media("(min-width: 1312px) 700px, (min-width: 1024px) 56vw, 100vw", cn("lg:col-span-7", reversed && "lg:order-2"))}
-      <div className={cn("flex flex-col gap-7 lg:col-span-5", reversed && "lg:order-1")}>
-        <div>
-          <Meta project={project} number={number} />
-          <h2 id={titleId} className="t-h2 mt-5 text-snow">
-            {project.name}
-          </h2>
-        </div>
+    <article
+      id={project.slug}
+      aria-labelledby={titleId}
+      className="group/project grid scroll-mt-24 gap-y-6 sm:gap-y-8 lg:grid-cols-12 lg:gap-x-14 lg:gap-y-6"
+      data-reveal
+    >
+      <div
+        className={cn(
+          wide
+            ? "lg:col-span-6 lg:col-start-1 lg:row-start-2"
+            : cn("lg:col-span-5 lg:row-start-1 lg:self-end", reversed ? "lg:col-start-1" : "lg:col-start-8"),
+        )}
+      >
+        <Meta project={project} number={number} />
+        <h2 id={titleId} className="t-h2 mt-4 text-snow sm:mt-5">
+          {project.name}
+        </h2>
+      </div>
+
+      <Link
+        href={`/projects/${project.slug}`}
+        tabIndex={-1}
+        aria-hidden="true"
+        className={cn(
+          "block",
+          wide
+            ? "lg:col-span-12 lg:row-start-1 lg:mb-6"
+            : cn("lg:col-span-7 lg:row-span-2 lg:row-start-1 lg:self-center", reversed ? "lg:col-start-6" : "lg:col-start-1"),
+        )}
+      >
+        <ProjectMedia
+          project={project}
+          index={index}
+          sizes={
+            wide
+              ? "(min-width: 1312px) 1050px, (min-width: 640px) 80vw, 85vw"
+              : "(min-width: 1312px) 600px, (min-width: 1024px) 48vw, (min-width: 640px) 80vw, 85vw"
+          }
+        />
+      </Link>
+
+      <div
+        className={cn(
+          "flex flex-col gap-6 sm:gap-7",
+          wide
+            ? "lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:pt-2"
+            : cn("lg:col-span-5 lg:row-start-2 lg:self-start", reversed ? "lg:col-start-1" : "lg:col-start-8"),
+        )}
+      >
         <p className="t-lead text-mist">{project.description}</p>
         <Stack project={project} />
         <Actions project={project} />

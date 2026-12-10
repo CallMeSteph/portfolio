@@ -11,6 +11,8 @@ type WhatsappLinkProps = {
   className?: string;
   children?: ReactNode;
   onClick?: () => void;
+  /** Enlace wa.me alternativo (p. ej. con el mensaje redactado en el formulario). */
+  href?: string;
 };
 
 const label = "Escribir a CallMeSteph por WhatsApp (se abre en una pestaña nueva o en la aplicación)";
@@ -19,11 +21,11 @@ const label = "Escribir a CallMeSteph por WhatsApp (se abre en una pestaña nuev
  * Acceso directo a WhatsApp mediante wa.me. Solo abre la conversación con el
  * mensaje precargado; el envío lo decide siempre la persona.
  */
-export function WhatsappLink({ variant = "button", className, children, onClick }: WhatsappLinkProps) {
+export function WhatsappLink({ variant = "button", className, children, onClick, href = whatsappUrl }: WhatsappLinkProps) {
   if (variant === "icon") {
     return (
       <a
-        href={whatsappUrl}
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={label}
@@ -41,7 +43,7 @@ export function WhatsappLink({ variant = "button", className, children, onClick 
 
   return (
     <a
-      href={whatsappUrl}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}

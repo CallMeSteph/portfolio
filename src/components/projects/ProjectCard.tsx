@@ -1,10 +1,10 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/cn";
+
+import { ProjectMedia } from "./ProjectMedia";
 
 type ProjectCardProps = {
   project: Project;
@@ -26,39 +26,24 @@ export function ProjectCard({ project, index, size = "compact", sizes, className
   return (
     <article
       className={cn(
-        "group/card relative isolate flex flex-col overflow-hidden rounded-[1.5rem] border border-snow/[0.08] bg-carbon-850 transition-[border-color,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-snow/20 focus-within:border-violet/60",
+        "group/project relative isolate flex flex-col overflow-hidden rounded-[1.5rem] border border-snow/[0.08] bg-carbon-850 transition-[border-color,box-shadow] duration-500 ease-out-expo hover:border-snow/20 hover:shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)] focus-within:border-violet/60",
+        feature && "lg:flex-row",
         className,
       )}
-      style={{ "--project-accent": project.accent } as CSSProperties}
     >
-      {/* Tinte con el acento del proyecto */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(90%_70%_at_100%_0%,var(--project-accent),transparent_70%)] opacity-[0.1] transition-opacity duration-700 group-hover/card:opacity-[0.18]"
-      />
-
-      <div className={cn("relative flex overflow-hidden px-5 pt-5 sm:px-6 sm:pt-6", feature && "lg:flex-1 lg:px-8 lg:pt-8")}>
-        <div
-          className={cn(
-            "relative w-full overflow-hidden rounded-t-xl border border-b-0 border-snow/10",
-            feature ? "aspect-[16/10] lg:aspect-auto lg:min-h-80" : "aspect-[16/9]",
-          )}
-        >
-          <Image
-            src={project.images.desktop}
-            alt={project.images.alt}
-            fill
-            sizes={sizes}
-            placeholder="blur"
-            className={cn(
-              "object-cover object-top transition-transform duration-[1.2s] ease-out-expo group-hover/card:scale-[1.03]",
-              feature && "lg:object-left-top",
-            )}
-          />
-        </div>
+      {/* Capturas reales sobre el escenario del proyecto, a sangre en la tarjeta */}
+      <div className={cn("flex", feature && "lg:w-[60%] lg:shrink-0")}>
+        <ProjectMedia
+          project={project}
+          index={index}
+          sizes={sizes}
+          rounded={false}
+          className={cn("w-full", feature && "lg:flex lg:flex-col")}
+          contentClassName={cn(feature && "lg:flex lg:flex-1 lg:items-center lg:pb-10 lg:[&>*]:w-full")}
+        />
       </div>
 
-      <div className={cn("flex flex-col border-t border-snow/[0.08] p-5 sm:p-6", feature ? "lg:p-8" : "flex-1")}>
+      <div className={cn("flex flex-1 flex-col p-5 sm:p-6", feature && "lg:justify-center lg:p-10")}>
         <div className="flex items-center justify-between gap-4">
           <p className="flex items-center gap-3">
             <span className="font-mono text-xs text-violet-soft">{number}</span>
@@ -81,13 +66,13 @@ export function ProjectCard({ project, index, size = "compact", sizes, className
           <span className="sr-only">Tecnologías: </span>
           {project.stack.join(" · ")}
         </p>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-5">
+        <div className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-5", feature ? "lg:mt-4" : "mt-auto")}>
           <span
             aria-hidden="true"
-            className="flex items-center gap-2 text-sm font-medium text-snow transition-colors group-hover/card:text-violet-soft"
+            className="flex items-center gap-2 text-sm font-medium text-snow transition-colors group-hover/project:text-violet-soft"
           >
             Ver caso de estudio
-            <ArrowRight className="size-4 transition-transform duration-300 group-hover/card:translate-x-0.5" />
+            <ArrowRight className="size-4 transition-transform duration-300 group-hover/project:translate-x-0.5" />
           </span>
           {/* Enlace externo por encima del enlace extendido de la tarjeta */}
           <a

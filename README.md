@@ -21,15 +21,15 @@ No se usan otras dependencias de ejecución.
 
 | Ruta | Contenido |
 | --- | --- |
-| `/` | Portada breve: hero (CTA a `/contact` y a `/projects`), proyectos destacados con tecnologías y enlaces al caso y al sitio, presentación compacta de servicios (sección clara, enlaza a `/services`) y CTA final. La filosofía vive en `/about`; los servicios en detalle y el proceso, en `/services` |
+| `/` | Portada breve: hero (CTA a `/contact` y a `/projects`), proyectos destacados (uno horizontal a todo el ancho y dos debajo) con tecnologías y enlaces al caso y al sitio, presentación compacta de servicios (sección clara, enlaza a `/services`) y CTA final. La filosofía vive en `/about`; los servicios en detalle y el proceso, en `/services` |
 | `/projects` | Galería editorial de NOVA COFFEE, ATELIER y FORME con capturas reales, índice y enlaces a cada caso |
 | `/projects/[slug]` | Caso de estudio: cabecera con datos y enlaces, portada, concepto y objetivo, dirección visual (paleta y tipografía reales del proyecto), vista móvil, funcionalidades, navegación anterior/siguiente y CTA. Slugs: `nova-coffee`, `atelier-studio`, `forme-store` |
 | `/services` | Los cinco servicios (qué es, para quién, qué resuelve, qué recibes, capacidades), con CTA que preselecciona el servicio en el formulario, y el proceso completo |
 | `/about` | Presentación, filosofía, forma de trabajar y valores |
-| `/contact` | Formulario (Resend), WhatsApp y próximos pasos. Acepta `?servicio=<slug>` para preseleccionar el tipo de proyecto |
+| `/contact` | Formulario (Resend o, si no está configurado, continuación en WhatsApp), WhatsApp directo, perfiles públicos y próximos pasos. Acepta `?servicio=<slug>` para preseleccionar el tipo de proyecto |
 | 404 | Página propia. Los slugs desconocidos de `/projects/[slug]` devuelven un 404 real |
 
-Además: `sitemap.xml` (todas las páginas y casos), `robots.txt`, imagen Open Graph/Twitter y metadatos propios por página (título, descripción, canónica, Open Graph y Twitter).
+Además: `sitemap.xml` (todas las páginas y casos), `robots.txt`, imagen Open Graph/Twitter, metadatos propios por página (título, descripción, canónica, Open Graph y Twitter) y datos estructurados JSON-LD (`Person` + `WebSite`) generados desde `src/config/site.ts`.
 
 Los proyectos son **conceptos de portafolio** (marcas ficticias) y así se indica en las tarjetas, en la galería y en cada caso de estudio.
 
@@ -37,6 +37,8 @@ Los proyectos son **conceptos de portafolio** (marcas ficticias) y así se indic
 
 - **Color**: carbón `#101014` como base, superficies elevadas (`carbon-850/800`), una superficie clara (`paper #F5F5F7` con tinta `#101014`) usada de forma selectiva para dar ritmo, violeta `#8B5CF6` como acento y azul `#3B82F6` solo como detalle. Tokens en `src/app/globals.css`.
 - **Tipografía** (tres familias con funciones fijas): Geist para titulares, texto e interfaz; Instrument Serif en itálica para acentos editoriales dentro de titulares; Geist Mono para etiquetas y metadatos. Escala en las clases `t-display`, `t-h1`, `t-h2`, `t-h3`, `t-lead` y `t-body` (tamaños fluidos con `clamp`).
+- **Presentación de proyectos**: cada proyecto se muestra sobre un *escenario* construido con su propia paleta (`stage` en `src/data/projects.ts`, componente `ProjectStage`): NOVA COFFEE sobre una superficie espresso con grano y filete editorial; ATELIER sobre lienzo con retícula de plano y cota; FORME sobre un showroom marfil con línea de horizonte y sombra de contacto. Los marcos (`Frames.tsx`) muestran las capturas completas, sin recortes ni deformaciones: navegador con cromo claro u oscuro según el escenario y teléfono a la proporción real de la captura, dimensionado con unidades de contenedor (`cqw`).
+- **Contraste**: los textos secundarios (`haze #828290`) cumplen WCAG AA (≥ 4,5:1) sobre carbón y superficies elevadas.
 - **Movimiento**: revelados suaves al hacer scroll (un único `IntersectionObserver`, que se reinicia en cada ruta) y transiciones de hover y foco. Todo se desactiva con `prefers-reduced-motion`.
 
 ## Estructura
@@ -48,15 +50,15 @@ src/
 │   └── services/ about/ contact/
 ├── assets/projects/       # Capturas reales de los proyectos (WebP)
 ├── components/
-│   ├── layout/            # Navbar (estado activo por ruta), Footer
+│   ├── layout/            # Navbar (estado activo por ruta), Footer, CTA fijo en móvil
 │   ├── home/              # Secciones de la portada
-│   ├── projects/          # Tarjetas, galería, marcos de navegador y móvil
+│   ├── projects/          # Tarjetas, galería, escenarios por proyecto, marcos de navegador y móvil
 │   ├── contact/           # Formulario y tarjeta de WhatsApp
 │   └── ui/                # Botones, cabeceras de página, CTA, tipografía…
 ├── config/site.ts         # Marca, navegación, perfiles, WhatsApp y URL del sitio
 ├── data/                  # Proyectos, servicios, proceso y principios
 └── lib/
-    ├── contact/           # Validación, Server Action, envío con Resend y plantilla del correo
+    ├── contact/           # Validación, Server Action, envío con Resend, plantilla del correo y mensaje para WhatsApp
     ├── metadata.ts        # Metadatos por página
     ├── cn.ts
     └── reveal.ts
@@ -102,13 +104,15 @@ Por defecto el sitio **no se indexa**: `robots.txt` bloquea todo y las páginas 
 
 ### Contacto
 
-**WhatsApp.** El número público y el mensaje precargado están en `src/config/site.ts` (`whatsapp`). El enlace usa `https://wa.me/<número>?text=<mensaje codificado>` y se muestra en la navbar, el menú móvil, el CTA final de cada página, el pie de página, `/contact` y los mensajes de estado del formulario. Solo abre el chat: el envío lo decide siempre la persona.
+**WhatsApp.** El número público y el mensaje precargado están en `src/config/site.ts` (`whatsapp`). El enlace usa `https://wa.me/<número>?text=<mensaje codificado>` (`buildWhatsappUrl`) y se muestra en la navbar, el menú móvil, el CTA fijo en móvil, el CTA final de cada página, el pie de página, `/contact` y los mensajes de estado del formulario. Solo abre el chat: el envío lo decide siempre la persona.
+
+**CTA fijo en móvil** (`MobileCtaBar`). Por debajo de 1024 px aparece una barra inferior con «Hablemos de tu proyecto» y WhatsApp tras el primer pantallazo. Se oculta en `/contact` y cuando el CTA final (`[data-cta-zone]`) o el pie de página están a la vista.
 
 **Formulario (Resend).** Flujo: validación en el navegador → Server Action `submitContact` (`src/lib/contact/actions.ts`) → validación en servidor → envío con Resend (`src/lib/contact/provider.ts`).
 
 - Campos: nombre completo, correo, tipo de proyecto, presupuesto aproximado (opcional) y descripción.
 - Solo se muestra «Mensaje enviado» cuando Resend confirma el envío con un id. Ante cualquier error se muestra un aviso y **se conservan los datos**. El formulario solo se limpia tras un envío confirmado.
-- Si falta alguna de las tres variables de Resend, el sitio informa de que el envío por correo aún no está habilitado, no simula éxito y ofrece WhatsApp.
+- Si falta alguna de las tres variables de Resend, el formulario **continúa en WhatsApp**: valida los datos y abre `wa.me` con un mensaje ya redactado (nombre, correo, tipo de proyecto, presupuesto y descripción; `src/lib/contact/whatsapp.ts`). Nunca muestra «enviado»: indica que el mensaje se envía desde el chat y conserva los datos. Si Resend está configurado pero falla un envío, el aviso de error ofrece enviar ese mismo mensaje por WhatsApp.
 - El correo recibido (`src/lib/contact/email.ts`) incluye nombre, correo de respuesta, servicio, presupuesto, descripción y fecha/hora (hora de Lima), en HTML con la identidad de CallMeSteph y versión de texto plano. Todo dato del visitante se escapa.
 - `Reply-To` es el correo del visitante: al responder, la respuesta le llega directamente.
 - Antispam básico: campo trampa (honeypot), validación estricta en servidor, límites de longitud, rechazo de caracteres de control y máximo de 3 enlaces por mensaje.
